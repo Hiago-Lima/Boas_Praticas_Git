@@ -1,4 +1,4 @@
-# Boas_Praticas_Diretorio
+# Boas_Praticas_Git
 
 Referência direta de boas práticas para versionamento com **Git**, estratégia de **branches**, colaboração no **GitHub** e **CI/CD**.
 
