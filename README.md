@@ -7,6 +7,7 @@ Referência direta de boas práticas para versionamento com **Git**, estratégia
 ## Sumário
 
 - [Comandos do Git](#comandos-do-git)
+- [Padrão de Commits](#padrão-de-commits)
 - [Estratégia de Branches](#estratégia-de-branches)
 - [Colaboração no GitHub e Fluxo](#colaboração-no-github-e-fluxo)
 - [CI/CD](#cicd)
@@ -51,6 +52,43 @@ Referência direta de boas práticas para versionamento com **Git**, estratégia
 | `git stash pop` | Restaura e remove da pilha o último `stash` salvo. |
 | `git restore <arquivo>` | Descarta alterações locais não commitadas no arquivo. |
 | `git revert <hash>` | Cria um novo commit desfazendo um commit específico. |
+
+---
+
+## Padrão de Commits
+
+Baseado no **Conventional Commits** para manter o histórico legível e padronizado.
+
+### Formatação da Mensagem
+
+```text
+<tipo>[escopo opcional]: <descrição curta>
+
+[corpo opcional]
+
+[rodapé opcional]
+```
+
+- **`tipo`:** Obrigatório, sempre em minúsculas (ex.: `feat`, `fix`, `docs`).
+- **`escopo`:** Opcional, entre parênteses, indica a área alterada (ex.: `feat(auth):`, `docs(readme):`).
+- **`descrição`:** Curta, direta, no presente/imperativo e sem ponto final (ex.: `adiciona login com Google`).
+- **`!` / `BREAKING CHANGE:`:** Use `!` após o tipo/escopo (ex.: `feat!: remove endpoint v1`) ou `BREAKING CHANGE:` no rodapé para indicar quebra de compatibilidade.
+
+### Tipos de Commits
+
+| Tipo | Quando usar | Exemplo |
+| :--- | :--- | :--- |
+| `feat` | Nova funcionalidade para o usuário. | `feat(auth): adiciona login com OAuth` |
+| `fix` | Correção de bug. | `fix(api): corrige erro 500 ao salvar pedido` |
+| `docs` | Alteração apenas em documentação. | `docs(readme): adiciona padrão de commits` |
+| `style` | Formatação, espaços ou ponto e vírgula (sem mudar lógica). | `style: ajusta indentação do componente` |
+| `refactor` | Reestruturação de código sem alterar comportamento. | `refactor(users): extrai validação para helper` |
+| `perf` | Melhoria de desempenho. | `perf(query): adiciona índice na tabela de pedidos` |
+| `test` | Adição ou ajuste de testes. | `test(cart): cobre cálculo de desconto` |
+| `build` | Mudanças no build ou dependências externas. | `build: atualiza versão do Node para 20` |
+| `ci` | Ajustes em pipelines e arquivos de CI/CD. | `ci: adiciona workflow de testes no GitHub Actions` |
+| `chore` | Tarefas de manutenção que não afetam código de produção. | `chore: atualiza .gitignore` |
+| `revert` | Reverte um commit anterior. | `revert: desfaz feat(auth): adiciona login` |
 
 ---
 
